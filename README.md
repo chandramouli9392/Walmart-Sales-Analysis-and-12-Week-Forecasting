@@ -1,314 +1,277 @@
-<div align="center">
+import pypandoc
 
-<img src="assets/banner.png" alt="Walmart Sales Analysis & Forecasting" width="100%"/>
+readme = r'''<div align="center">
 
-# 🛒 Walmart Sales Analysis & Forecasting
-
-#### Exploratory Data Analysis · Statistical Insights · 12‑Week Time‑Series Forecasting
-
-*Data Science Capstone Project — Intellipaat (Problem Statement 1)*
-
-<br/>
-
-<!-- Tech stack -->
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-2.2-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10-11557C?style=for-the-badge&logo=plotly&logoColor=white)
-![statsmodels](https://img.shields.io/badge/statsmodels-0.14-8A2BE2?style=for-the-badge)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-<!-- Repo stats -->
-![License](https://img.shields.io/github/license/AnkitSaxena-AI/walmart-sales-forecasting?style=flat-square&color=0071CE)
-![Last commit](https://img.shields.io/github/last-commit/AnkitSaxena-AI/walmart-sales-forecasting?style=flat-square&color=0071CE)
-![Repo size](https://img.shields.io/github/repo-size/AnkitSaxena-AI/walmart-sales-forecasting?style=flat-square&color=FFC220)
-![Stars](https://img.shields.io/github/stars/AnkitSaxena-AI/walmart-sales-forecasting?style=flat-square&color=FFC220)
+<!-- Animated typing banner -->
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=27&pause=1000&color=0071CE&center=true&vCenter=true&width=850&lines=Walmart+Sales+Analysis+%26+Forecasting;Exploratory+Data+Analysis;Statistical+Insights+%7C+12-Week+Sales+Forecasting;Turning+Retail+Data+into+Business+Insights" alt="Typing SVG" />
+</a>
 
 <br/>
 
-<!-- Action buttons -->
-[![Open In Colab](https://img.shields.io/badge/▶_Open_in-Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/AnkitSaxena-AI/walmart-sales-forecasting/blob/main/Walmart_Capstone_Solution.ipynb)
-[![View Notebook](https://img.shields.io/badge/📓_View-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](Walmart_Capstone_Solution.ipynb)
-[![Read Report](https://img.shields.io/badge/📄_Read-Report_(PDF)-EC1C24?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](reports/Walmart_Capstone_Report.pdf)
-[![Forecast CSV](https://img.shields.io/badge/⬇_Download-Forecasts_(CSV)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](walmart_12week_forecast.csv)
+<img src="https://img.shields.io/badge/Project-Data%20Science%20Capstone-0071CE?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Domain-Retail%20Analytics-FFC220?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Forecasting-12%20Weeks-2E8B57?style=for-the-badge" />
+
+<br/><br/>
+
+**A data-driven study of Walmart store sales, business factors, seasonal patterns, and store-wise demand forecasting.**
+
+*Intellipaat Data Science Capstone — Problem Statement 1*
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## 👋 About This Project
 
-<a id="toc"></a>
+Retail businesses need to maintain the right inventory levels across multiple outlets. Overstocking increases storage costs, while understocking can lead to missed sales and unhappy customers.
 
-- [🎯 Overview](#overview)
-- [🧩 Problem Statement](#problem-statement)
-- [🗃️ Dataset](#dataset)
-- [🛠️ Tech Stack](#tech-stack)
-- [🗂️ Project Structure](#project-structure)
-- [📊 Exploratory Data Analysis](#eda)
-- [🔍 Insights & Findings](#insights)
-- [🔮 Forecasting the Next 12 Weeks](#forecasting)
-- [🚀 Getting Started](#getting-started)
-- [📁 Output Files](#outputs)
-- [👤 Author](#author)
-- [🙏 Acknowledgements](#acknowledgements)
-- [📄 License](#license)
+This project analyzes Walmart's historical weekly sales data for 45 stores. It uses data cleaning, statistical analysis, exploratory data analysis (EDA), outlier analysis, and time-series forecasting to understand sales patterns and support better inventory planning.
 
----
+The analysis investigates how unemployment, temperature, fuel price, and the Consumer Price Index (CPI) relate to weekly sales. It also identifies high- and low-performing stores and develops a workflow to forecast sales for the next 12 weeks.
 
-<a id="overview"></a>
+## 🎯 Problem Statement
 
-## 🎯 Overview
+Using the provided Walmart dataset, the project addresses these business questions:
 
-A retail chain with **45 outlets** is struggling to match inventory **supply with demand**. This project turns **three years of weekly sales data** (Feb 2010 → Oct 2012) into clear business insight, then builds a model that **forecasts demand for every store over the next 12 weeks** so inventory can be planned ahead.
-
-> **TL;DR** — Sales are driven overwhelmingly by the **calendar** (a huge Nov–Dec holiday peak), not by weather or fuel price. Macro factors like unemployment and CPI matter only for **specific stores**. Each store is segregated and forecast with a per-store **SARIMA** model — a backtested **~2.7% error (MAPE)**, beating a non-seasonal ARIMA baseline.
-
-### ⭐ Key Results at a Glance
-
-| Aspect | Finding |
-|---|---|
-| 🏆 **Top store** | **Store 20** — ≈ **$301M** total (≈ $2.11M/week) |
-| 📉 **Weakest store** | **Store 33** — ≈ $37M; the best store sells **8.1× more** (statistically significant, p ≈ 3.5e‑121) |
-| 📅 **Seasonality** | Strong **November–December** peak (Thanksgiving + Christmas) |
-| 👷 **Unemployment** | Weak overall (**−0.11**); hits **Stores 38 & 44** hardest |
-| 🛍️ **CPI** | Weak overall (**−0.07**); strong for **Stores 36, 35, 14** |
-| 🌡️ **Temperature** | Negligible (**−0.06**) |
-| 🔮 **Forecast model** | **SARIMA** (seasonal ARIMA, m=52) — **2.7%** mean MAPE (12-week backtest), beats a non-seasonal ARIMA baseline; 5 stores deep-dived + all 45 forecast |
-
----
-
-<a id="problem-statement"></a>
-
-## 🧩 Problem Statement
-
-Using statistical analysis, EDA, outlier analysis and missing‑value handling, answer six business questions and forecast future demand:
-
-1. Do **weekly sales depend on the unemployment rate** — and which stores suffer most?
-2. Do sales show a **seasonal trend** — when, and why?
-3. Does **temperature** affect weekly sales?
-4. How does the **Consumer Price Index (CPI)** affect sales?
-5. Which are the **top‑performing stores**?
-6. Which is the **worst‑performing store**, and how big is the gap vs the best?
-7. **Forecast** weekly sales for **each store for the next 12 weeks**.
-
----
-
-<a id="dataset"></a>
+1. Are weekly sales affected by unemployment? Which stores show the strongest relationship?
+2. Do weekly sales follow a seasonal pattern? When do sales peak, and what might explain it?
+3. Does temperature have a relationship with weekly sales?
+4. How does CPI relate to weekly sales across stores?
+5. Which stores perform best based on historical sales?
+6. Which store performs worst, and how large is the gap between the highest and lowest performers?
+7. How can weekly sales be forecast for each store for the next 12 weeks?
 
 ## 🗃️ Dataset
 
-`Walmart DataSet.csv` — **6,435 rows × 8 columns** · **45 stores** · **143 weekly periods** (5 Feb 2010 → 26 Oct 2012) · **no missing values**.
+The project uses the Walmart weekly sales dataset supplied for the capstone.
 
-| Column | Description |
+| Feature | Description |
 |---|---|
-| `Store` | Store number (1–45) |
-| `Date` | Week of sales (weekly, ending Friday) |
-| `Weekly_Sales` | Sales for that store in that week (USD) |
-| `Holiday_Flag` | 1 if the week contains a major holiday, else 0 |
-| `Temperature` | Average regional temperature (°F) |
-| `Fuel_Price` | Regional fuel cost (USD/gallon) |
+| `Store` | Store identifier |
+| `Date` | Week of sales |
+| `Weekly_Sales` | Sales for the store during that week |
+| `Holiday_Flag` | Indicates whether the week includes a holiday |
+| `Temperature` | Regional temperature |
+| `Fuel_Price` | Regional fuel price |
 | `CPI` | Consumer Price Index |
-| `Unemployment` | Regional unemployment rate (%) |
+| `Unemployment` | Regional unemployment rate |
 
----
+**Dataset dimensions:** 6,435 rows and 8 columns, covering 45 stores.
 
-<a id="tech-stack"></a>
+## ⚙️ Project Workflow
 
-## 🛠️ Tech Stack
-
-| Purpose | Library |
-|---|---|
-| Data wrangling | **pandas**, **NumPy** |
-| Statistics | **SciPy** (`scipy.stats`) |
-| Visualization | **Matplotlib**, **seaborn** |
-| Time-series modelling | **statsmodels** (SARIMA / ARIMA, ADF test) |
-| Environment | **Jupyter Notebook** |
-
----
-
-<a id="project-structure"></a>
-
-## 🗂️ Project Structure
-
-```text
-walmart-sales-forecasting/
-├── Walmart_Capstone_Solution.ipynb   # 📓 Full analysis + modelling notebook (runnable)
-├── Walmart DataSet.csv               # 🗃️ Source data (45 stores × 143 weeks)
-├── walmart_12week_forecast.csv       # 🔮 540 forecasts (45 stores × 12 weeks) + 95% bands
-├── forecast_accuracy_by_store.csv    # 🎯 Per-store backtest accuracy (MAPE)
-├── requirements.txt                  # 📦 Python dependencies
-├── LICENSE                           # 📄 MIT
-├── reports/
-│   ├── Walmart_Capstone_Report.docx  # 📝 Full written report
-│   └── Walmart_Capstone_Report.pdf
-└── assets/                           # 🖼️ Charts used in this README
+```mermaid
+flowchart TD
+    A[Walmart Weekly Sales Dataset] --> B[Load Data with Pandas]
+    B --> C[Data Cleaning and Validation]
+    C --> D[Missing-Value and Outlier Analysis]
+    D --> E[Exploratory Data Analysis]
+    E --> F[Statistical Analysis]
+    F --> G[Store-wise Sales Insights]
+    G --> H[Time-Series Forecasting]
+    H --> I[12-Week Store-wise Forecast]
+    I --> J[Business Insights for Inventory Planning]
 ```
 
----
+### 1. Data Loading and Preprocessing
+- Load the dataset using Pandas.
+- Inspect data types, dimensions, and summary statistics.
+- Convert the date field into a datetime format.
+- Check for missing values and duplicate records.
+- Prepare the data for store-wise analysis.
 
-<a id="eda"></a>
+### 2. Exploratory Data Analysis
+- Analyze weekly, monthly, and store-wise sales.
+- Compare sales during holiday and non-holiday periods.
+- Explore relationships between sales and economic or environmental variables.
+- Use charts to identify patterns, variations, and unusual observations.
 
-## 📊 Exploratory Data Analysis
+### 3. Outlier Analysis
+- Examine the distribution of weekly sales.
+- Use boxplots and statistical methods such as the Interquartile Range (IQR) to identify potential outliers.
+- Review unusual values in context before deciding whether they should be retained or treated.
 
-Weekly sales are **right‑skewed** (a long tail of large holiday weeks). Pooled across all stores, **every external driver correlates only weakly** with sales — the calendar matters far more than economics or weather.
+### 4. Statistical Analysis
+- Study the relationship between weekly sales and unemployment.
+- Compare sales patterns across stores.
+- Investigate the influence of temperature, fuel price, and CPI.
+- Identify the strongest and weakest stores using historical sales totals.
 
-<table>
-<tr>
-<td width="50%"><img src="assets/correlation_matrix.png" alt="Correlation matrix"/></td>
-<td width="50%"><img src="assets/avg_sales_by_month.png" alt="Average sales by month"/></td>
-</tr>
-</table>
+### 5. Time-Series Forecasting
+The forecasting stage treats each store as an individual weekly time series. Historical sales patterns are used to estimate future demand for the next 12 weeks. A seasonal forecasting approach such as SARIMA can model recurring yearly patterns in weekly retail sales.
 
-<p align="center"><img src="assets/total_weekly_sales_trend.png" alt="Total weekly sales over time" width="92%"/></p>
+Model selection and performance should be evaluated using an appropriate time-based holdout set and forecasting metrics such as MAE, RMSE, or MAPE.
 
-<details>
-<summary>📦 <b>Outlier analysis</b> (click to expand)</summary>
+```mermaid
+flowchart LR
+    A[Historical Weekly Sales] --> B[Separate Data by Store]
+    B --> C[Time-Series Preparation]
+    C --> D[Fit Forecasting Model]
+    D --> E[Validate Forecast]
+    E --> F[Predict Next 12 Weeks]
+    F --> G[Store-wise Forecast Output]
+```
 
-<br/>
+## 🧰 Tools and Technologies
 
-Only **34 rows (0.53%)** fall outside the IQR fence, and the most extreme are all **Thanksgiving and Christmas weeks** — genuine seasonal peaks, **not errors**, so they were retained.
+| Tool / Library | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data loading, cleaning, and manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical plots and visual exploration |
+| SciPy | Statistical analysis and hypothesis testing |
+| Statsmodels | Time-series analysis and forecasting |
+| Jupyter Notebook | Interactive development and documentation |
 
-<p align="center"><img src="assets/sales_by_store_boxplot.png" alt="Sales by store boxplot" width="92%"/></p>
-</details>
+## 📊 Analysis Areas
 
----
+| Analysis | Business value |
+|---|---|
+| Store-wise sales comparison | Understand differences in store performance |
+| Holiday and seasonal trends | Prepare inventory for high-demand periods |
+| Unemployment relationship | Identify stores potentially sensitive to economic changes |
+| Temperature relationship | Explore whether weather is associated with sales changes |
+| CPI relationship | Understand possible links between price levels and sales |
+| Outlier analysis | Distinguish unusual observations from recurring business events |
+| 12-week forecasting | Support short-term inventory and replenishment planning |
 
-<a id="insights"></a>
+## 📁 Suggested Repository Structure
 
-## 🔍 Insights & Findings
+```text
+walmart-sales-analysis-and-12-week-forecasting/
+│
+├── Walmart_Capstone_Solution.ipynb
+├── Walmart DataSet.csv
+├── walmart_12week_forecast.csv
+├── forecast_accuracy_by_store.csv
+├── requirements.txt
+├── README.md
+│
+├── assets/
+│   ├── banner.png
+│   ├── correlation_matrix.png
+│   ├── avg_sales_by_month.png
+│   ├── sales_by_store_boxplot.png
+│   └── forecast_all_stores.png
+│
+└── reports/
+    └── Walmart_Capstone_Report.pdf
+```
 
-### (a) 👷 Unemployment — weak overall, brutal for a few stores
-Pooled correlation is just **−0.11**, but it's highly store‑specific: **Store 38 (−0.79)** and **Store 44 (−0.78)** are extremely sensitive, followed by 39, 42, 41 and 4. Protect these during downturns.
-
-<p align="center"><img src="assets/unemployment_correlation.png" alt="Per-store unemployment correlation" width="92%"/></p>
-
-### (b) 📅 Seasonality — a strong Nov–Dec peak
-Sales sit near **$45–48M/week** chain‑wide for most of the year, then spike every **November–December** (Thanksgiving / Black Friday + Christmas). Holiday weeks average significantly higher than normal weeks (**$1.12M vs $1.04M**, p = 0.008).
-
-### (c) 🌡️ Temperature — no meaningful effect
-Correlation **−0.06**; average sales are essentially flat across temperature bands.
-
-### (d) 🛍️ CPI — a store‑level factor
-Weak overall (**−0.07**) but strong for price‑sensitive **Store 36 (−0.92)**, **Store 35 (−0.42)** and **Store 14 (−0.42)**.
-
-### (e) 🏆 Top‑performing stores
-**Store 20, 4, 14, 13, 2** — Store 20 leads with ≈ **$301M** total sales.
-
-### (f) 📉 Worst store & the gap
-**Store 33** is weakest (≈ $37M). The best store (20) sells **~8.1× more** — a difference of ≈ $264M that a Welch t‑test confirms is **highly significant** (p ≈ 3.5e‑121), i.e. a real structural difference in size/format/location.
-
-<p align="center"><img src="assets/store_performance.png" alt="Store performance" width="92%"/></p>
-
----
-
-<a id="forecasting"></a>
-
-## 🔮 Forecasting the Next 12 Weeks
-
-Inventory planning is a **per-store** problem, so the panel is **segregated into one weekly-sales series per store** and each store is modelled individually. Walmart sales carry a strong **yearly seasonality** (Thanksgiving / Christmas), so a non-seasonal ARIMA is not enough — we use **SARIMA** (seasonal ARIMA, weekly period **m = 52**) and benchmark it against ARIMA.
-
-The full workflow — **segregation → ADF stationarity → order selection → ARIMA-vs-SARIMA → 12-week backtest → forecast** — is demonstrated in depth on **5 representative stores spanning the performance range** (20, 19, 34, 9, 33), then applied to **all 45 stores**.
-
-<p align="center"><img src="assets/store_segregation.png" alt="Store segregation into per-store series" width="80%"/></p>
-
-**Model choice** — adding the seasonal term is decisive: on Store 20 the AIC drops from **3,959 (ARIMA)** to **963 (SARIMA)**, confirming the yearly cycle is the dominant structure.
-
-**Validation** — the last 12 weeks of each store were held out and predicted (MAPE):
-
-| Store | ARIMA MAPE | SARIMA MAPE |
-|---|:---:|:---:|
-| 20 | 4.09% | **2.82%** |
-| 19 | 5.57% | **2.75%** |
-| 34 | 3.08% | **1.76%** |
-| 9  | 3.76% | **3.29%** |
-| 33 | 2.50% | **3.02%** |
-| **Mean** | 3.80% | **2.73%** |
-
-SARIMA's mean **2.73%** MAPE beats a non-seasonal ARIMA (3.80%), while correctly tracking the holiday surge that flat ARIMA misses.
-
-<p align="center"><img src="assets/backtest_grid.png" alt="Backtest: SARIMA vs ARIMA on the 12-week hold-out" width="92%"/></p>
-
-Re-fitting SARIMA on each store's full history yields the 12-week forecast with 95% confidence bands, applied to **all 45 stores** (540 rows in [`walmart_12week_forecast.csv`](walmart_12week_forecast.csv); ~$623.8M chain-wide).
-
-<p align="center"><img src="assets/forecast_all_stores.png" alt="All-store 12-week SARIMA forecast" width="92%"/></p>
-<p align="center"><img src="assets/forecast_store20.png" alt="Store 20 SARIMA forecast" width="92%"/></p>
-
----
-
-<a id="getting-started"></a>
+*Keep only the files and image paths that actually exist in your repository. Rename the notebook and output links below if your filenames differ.*
 
 ## 🚀 Getting Started
 
+### 1. Clone the repository
+
 ```bash
-# 1. Clone the repository
-git clone https://github.com/AnkitSaxena-AI/walmart-sales-forecasting.git
-cd walmart-sales-forecasting
-
-# 2. (Optional) create a virtual environment
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Launch the notebook
-jupyter notebook Walmart_Capstone_Solution.ipynb
+git clone https://github.com/chandramouli9392/walmart-sales-analysis-and-12-week-forecasting.git
+cd walmart-sales-analysis-and-12-week-forecasting
 ```
 
-Or run it instantly in the cloud — no setup required:
+### 2. Create and activate a virtual environment (optional)
 
-[![Open In Colab](https://img.shields.io/badge/▶_Open_in-Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/AnkitSaxena-AI/walmart-sales-forecasting/blob/main/Walmart_Capstone_Solution.ipynb)
+```bash
+python -m venv .venv
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install pandas numpy matplotlib seaborn scipy statsmodels jupyter
+```
+
+### 4. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open the project notebook and run the cells in sequence.
+
+## 📌 Expected Deliverables
+
+- Cleaned and prepared Walmart sales data.
+- Exploratory data analysis and visualizations.
+- Statistical findings for the business questions.
+- Store-wise performance comparison.
+- A 12-week sales forecast for each store.
+- Forecast evaluation results, where implemented.
+
+## 💡 Potential Business Applications
+
+- Plan replenishment based on expected store-level demand.
+- Prepare for seasonal and holiday sales peaks.
+- Compare sales performance across outlets.
+- Investigate stores that may be more sensitive to economic conditions.
+- Use forecast uncertainty to support safer inventory decisions.
+
+## 🔭 Future Enhancements
+
+- Compare SARIMA with Prophet and machine-learning forecasting approaches.
+- Add a dashboard for interactive store-level exploration.
+- Incorporate product-category and regional information if available.
+- Automate weekly data refresh and forecast generation.
+- Monitor forecast errors over time and retrain models when needed.
 
 ---
 
-<a id="outputs"></a>
-
-## 📁 Output Files
-
-| File | What's inside |
-|---|---|
-| [`Walmart_Capstone_Solution.ipynb`](Walmart_Capstone_Solution.ipynb) | End‑to‑end analysis: cleaning → EDA → insights → forecasting |
-| [`walmart_12week_forecast.csv`](walmart_12week_forecast.csv) | 540 forecasts (45 stores × 12 weeks) with `Lower_95` / `Upper_95` bands |
-| [`forecast_accuracy_by_store.csv`](forecast_accuracy_by_store.csv) | Backtest MAPE for each store |
-| [`reports/Walmart_Capstone_Report.pdf`](reports/Walmart_Capstone_Report.pdf) | Full written report with figures & tables |
-
----
-
-<a id="author"></a>
-
-## 👤 Author
-
-**Ankit Saxena**
-
-[![GitHub](https://img.shields.io/badge/GitHub-AnkitSaxena--AI-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnkitSaxena-AI)
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:gungunsaxena.0001@gmail.com)
-
-> 💡 If you found this project useful or interesting, please consider giving it a ⭐ — it helps a lot!
-
----
-
-<a id="acknowledgements"></a>
-
-## 🙏 Acknowledgements
-
-- **Intellipaat** — Data Science capstone (Problem Statement 1)
-- Dataset: Walmart weekly store sales (a widely used public retail‑forecasting dataset)
-
----
-
-<a id="license"></a>
-
-## 📄 License
-
-Released under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+## 👨‍💻 About Me
 
 <div align="center">
 
----
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=0071CE&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Chandramouli+Boppana;AI%2FML+%7C+Generative+AI+%7C+Data+Science;Building+practical+AI-powered+projects" alt="About me typing animation" />
 
-*Built with pandas, statsmodels & matplotlib · © 2026 Ankit Saxena*
+**Chandramouli Boppana**  
+B.Tech Computer Science & Engineering (AI/ML)  
+Mohan Babu University | IIT Patna — Minor in Generative AI & ML
 
-[⬆ Back to top](#toc)
+I enjoy building practical projects across Artificial Intelligence, Machine Learning, Generative AI, and data science. This repository demonstrates my work on retail data analysis, statistical exploration, and sales forecasting.
+
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-chandramouli9392-181717?style=for-the-badge&logo=github)](https://github.com/chandramouli9392)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Chandramouli%20Boppana-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/chandramouli-boppana33/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sparkly-pony-56a169.netlify.app/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/ChandramouliBoppana/)
+[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chandramouliboppana7@gmail.com)
 
 </div>
+
+## 🙏 Acknowledgements
+
+- **Intellipaat** — Data Science Capstone, Problem Statement 1.
+- **Walmart weekly sales dataset** — used for the retail sales analysis and forecasting exercise.
+
+## 📄 License
+
+Add a license file to the repository if you intend to publish the project with an explicit open-source license.
+
+---
+
+<div align="center">
+
+### ⭐ If you find this project useful, consider starring the repository!
+
+<img src="https://komarev.com/ghpvc/?username=chandramouli9392&label=Repository%20Visitors&color=0071CE&style=flat" alt="Profile views" />
+
+*Built with Python, Pandas, statistical analysis, and time-series forecasting.*
+
+**© 2026 Chandramouli Boppana**
+
+</div>
+'''
+
+output_path = "/mnt/data/README_Chandramouli_Walmart.md"
+pypandoc.convert_text(readme, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
+print(output_path)

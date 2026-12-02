@@ -1,6 +1,4 @@
-import pypandoc
-
-readme = r'''<div align="center">
+'''<div align="center">
 
 <!-- Animated typing banner -->
 <a href="https://git.io/typing-svg">
@@ -272,6 +270,4 @@ Add a license file to the repository if you intend to publish the project with a
 </div>
 '''
 
-output_path = "/mnt/data/README_Chandramouli_Walmart.md"
-pypandoc.convert_text(readme, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
-print(output_path)
+
